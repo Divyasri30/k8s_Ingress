@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-diamond-dp
+spec:
+  minReadySeconds: 5
+  replicas: 4
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app:diamond
+  templates:
+    metadata:
+      name: my-pod-diamond
+      labels:
+        app:diamond
+    spec:
+      containers:
+        - name: my-diamond_con
+          image: "549245500298.dkr.ecr.ap-south-1.amazonaws.com/dev/ingress:latest"
+          imagePullPolicy: Always
+          ports:
+            - containerPort : 80 
+          volumeMounts:
+            - name: my-vol
+              mountPath: /tmp
+      volumes:
+        - name: my-vol
+
+
